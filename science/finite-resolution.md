@@ -45,20 +45,18 @@ M_R^2 E_S+E_R\|\widehat S\|(M_R+\|R\|)+E_A
 \right].
 ```
 
-These are uniform bounds for $`\|A-\widehat A\|`$ and $`\|B-\widehat B\|`$ on the cell. The bound for $`B`$ follows by replacing $`S`$ by $`\widehat S`$ and then replacing each copy of $`G^{-1}`$ in turn. Estimates may be projected to real symmetric matrices by Hermitian symmetrization and taking their entrywise real part. Both operations contract the corresponding norm error about the real symmetric true target. Likewise, averaging the response estimate with its transpose enforces reciprocity while preserving its error bound. If stable inversion fails on a cell, the universal interval below applies there. Independently calibrated $`A,B`$ and their envelopes can also be used directly.
+These are uniform bounds for $`\|A-\widehat A\|`$ and $`\|B-\widehat B\|`$ on the cell. The bound for $`B`$ follows by replacing $`S`$ by $`\widehat S`$ and then replacing each copy of $`G^{-1}`$ in turn. Estimates of $`A,B`$ may be projected to real symmetric matrices by Hermitian symmetrization and taking their entrywise real part. Both operations contract the error about the real symmetric target. If stable inversion fails on a cell, the universal interval below applies there. Independently calibrated $`A,B`$ and their envelopes can also be used directly.
 
 ## A finite pair of semidefinite programs
 
 Write $`n_i^0=n_i(\omega_0)`$, and define
 
 ```math
-M_A=\|\widehat A\|+E_A,
-\qquad
-M_G=\|\widehat G\|+E_G,
-\qquad
-\delta_n=\max_{i,\omega\in I}|n_i(\omega)-n_i^0|,
-\qquad
-\Delta_n=\max_{i,j,\omega\in I}|n_i(\omega)-n_j(\omega)|.
+\begin{aligned}
+M_A&=\|\widehat A\|+E_A, & M_G&=\|\widehat G\|+E_G,\\
+\delta_n&=\max_{i,\omega\in I}|n_i(\omega)-n_i^0|, &
+\Delta_n&=\max_{i,j,\omega\in I}|n_i(\omega)-n_j(\omega)|.
+\end{aligned}
 ```
 
 Let $`Z_i`$ range over real symmetric positive-semidefinite matrices satisfying
@@ -100,11 +98,12 @@ s(\omega)=4\omega\sum_i\beta_i\mathrm{tr}
 To bound the error of the frozen objective set
 
 ```math
-d_i= E_G(2\|\widehat G\|+E_G)M_A\Delta_n
-+\|\widehat G\|^2(E_B+n_i^0 E_A+\delta_nM_A),
-\qquad
-\eta_I=4d\,\beta_{\max} M_A
-\left[h M_G^2M_A\Delta_n+\omega_0\max_i d_i\right],
+\begin{aligned}
+d_i&=E_G(2\|\widehat G\|+E_G)M_A\Delta_n
++\|\widehat G\|^2(E_B+n_i^0 E_A+\delta_nM_A),\\
+\eta_I&=4d\,\beta_{\max} M_A
+\left[h M_G^2 M_A\Delta_n+\omega_0\max_i d_i\right],
+\end{aligned}
 ```
 
 with $`d`$ the number of system coordinates. The true $`T_i=B-n_i A`$ obeys $`\|T_i\|\le\Delta_n M_A`$, again by positivity. Replacing $`G`$ and then $`T_i`$ in $`G T_i G^\dagger`$ gives $`\|G T_iG^\dagger-\widehat H_i\|\le d_i`$. Replacing $`\omega`$ by $`\omega_0`$ and using $`\sum_i\mathrm{tr}J_i\le d M_A`$ gives $`|s(\omega)-\widehat f(J(\omega))|\le\eta_I`$.

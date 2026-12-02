@@ -19,7 +19,7 @@ Here $`\|\cdot\|`$ is the operator norm. For example, combine operator-norm cali
 
 The response estimate may first be symmetrized to $`(\widehat G+\widehat G^{\mathsf T})/2`$, and the noise estimate may be Hermitian symmetrized. Both operations keep the same error bounds because the true spectra have those symmetries.
 
-Suppose $`R=\widehat G^{-1}`$ exists and $`q=\|R\|E_G<1`$. Set
+Suppose $`R=\widehat G^{-1}`$ exists and $`q=\|R\|E_G\lt 1`$. Set
 
 ```math
 M_R=\frac{\|R\|}{1-q},
@@ -27,10 +27,10 @@ M_R=\frac{\|R\|}{1-q},
 E_R=\frac{\|R\|^2E_G}{1-q}.
 ```
 
-A Neumann series gives $`\|G^{-1}\|\le M_R`$ and $`\|G^{-1}-R\|\le E_R`$. Using the Hermitian imaginary part $`\operatorname{Im}T=(T-T^\dagger)/(2i)`$, compute
+A Neumann series gives $`\|G^{-1}\|\le M_R`$ and $`\|G^{-1}-R\|\le E_R`$. Using the Hermitian imaginary part $`\mathrm{Im}T=(T-T^\dagger)/(2i)`$, compute
 
 ```math
-\widehat A=-\operatorname{Im}R,
+\widehat A=-\mathrm{Im}R,
 \qquad
 \widehat B=\tfrac12(R\widehat S R^\dagger-\widehat A),
 ```
@@ -75,16 +75,16 @@ Optimize the linear functional
 
 ```math
 \widehat f(Z)=4\omega_0\sum_i\beta_i
-\operatorname{tr}(Z_i\widehat H_i),
+\mathrm{tr}(Z_i\widehat H_i),
 \qquad
 \widehat H_i=\widehat G(\widehat B-n_i^0\widehat A)\widehat G^\dagger .
 ```
 
-Let its minimum and maximum be $`\ell_I`$ and $`u_I`$. An empty feasible set means that the supplied calibration and model are inconsistent. Exact optimization values may be replaced by conservative numerical certificates. For example, let $`C_i=4\omega_0\beta_i\operatorname{Re}_{\mathrm{entry}}\widehat H_i`$. Any real symmetric $`U,V`$ with $`U+n_i^0V\preceq C_i`$ for every $`i`$ gives the verified lower bound
+Let its minimum and maximum be $`\ell_I`$ and $`u_I`$. An empty feasible set means that the supplied calibration and model are inconsistent. Exact optimization values may be replaced by conservative numerical certificates. For example, let $`C_i=4\omega_0\beta_i\mathrm{Re}_{\mathrm{entry}}\widehat H_i`$. Any real symmetric $`U,V`$ with $`U+n_i^0V\preceq C_i`$ for every $`i`$ gives the verified lower bound
 
 ```math
 \ell_I\ge
-\operatorname{tr}(U\widehat A+V\widehat B)
+\mathrm{tr}(U\widehat A+V\widehat B)
 -E_A\|U\|_*-(E_B+\delta_n M_A)\|V\|_*,
 ```
 
@@ -93,7 +93,7 @@ where $`\|\cdot\|_*`$ is the trace norm. Apply the same rule to $`-C_i`$ and neg
 The true integrand is
 
 ```math
-s(\omega)=4\omega\sum_i\beta_i\operatorname{tr}
+s(\omega)=4\omega\sum_i\beta_i\mathrm{tr}
 \left[J_i G(B-n_i A)G^\dagger\right].
 ```
 
@@ -107,7 +107,7 @@ d_i= E_G(2\|\widehat G\|+E_G)M_A\Delta_n
 \left[h M_G^2M_A\Delta_n+\omega_0\max_i d_i\right],
 ```
 
-with $`d`$ the number of system coordinates. The true $`T_i=B-n_i A`$ obeys $`\|T_i\|\le\Delta_n M_A`$, again by positivity. Replacing $`G`$ and then $`T_i`$ in $`G T_i G^\dagger`$ gives $`\|G T_iG^\dagger-\widehat H_i\|\le d_i`$. Replacing $`\omega`$ by $`\omega_0`$ and using $`\sum_i\operatorname{tr}J_i\le d M_A`$ gives $`|s(\omega)-\widehat f(J(\omega))|\le\eta_I`$.
+with $`d`$ the number of system coordinates. The true $`T_i=B-n_i A`$ obeys $`\|T_i\|\le\Delta_n M_A`$, again by positivity. Replacing $`G`$ and then $`T_i`$ in $`G T_i G^\dagger`$ gives $`\|G T_iG^\dagger-\widehat H_i\|\le d_i`$. Replacing $`\omega`$ by $`\omega_0`$ and using $`\sum_i\mathrm{tr}J_i\le d M_A`$ gives $`|s(\omega)-\widehat f(J(\omega))|\le\eta_I`$.
 
 Consequently $`s(\omega)\in[\max(0,\ell_I-\eta_I),u_I+\eta_I]`$ on the whole cell. The measured-band bounds are the sums of these endpoints weighted by $`|I|/(2\pi)`$. The width is directly computable as the relaxed SDP width plus at most $`2\eta_I`$ per cell before clipping. Each cell permits its own compatible spectra. Realizable spectra on an entire band may obey additional constraints across cells, so a finite-grid interval is an outer certificate.
 
@@ -115,7 +115,7 @@ On a compact band where $`G`$ and $`S`$ are continuous and $`G^{-1}`$ is bounded
 
 ## Positive certificate without optimization
 
-When the occupations mix with the response, a direct commutator gives a lower bound. Let $`C=BGA-AGB`$. Stack $`J_i^{1/2}`$ into a block column $`V`$ and set $`Y=\operatorname{diag}(n_i I_d)`$. The following identities then hold
+When the occupations mix with the response, a direct commutator gives a lower bound. Let $`C=BGA-AGB`$. Stack $`J_i^{1/2}`$ into a block column $`V`$ and set $`Y=\mathrm{diag}(n_i I_d)`$. The following identities then hold
 
 ```math
 C=V^\dagger[Y,VGV^\dagger]V,
@@ -124,7 +124,7 @@ C=V^\dagger[Y,VGV^\dagger]V,
 =\sum_{i,j}(n_i-n_j)^2\|J_i^{1/2}GJ_j^{1/2}\|_F^2 .
 ```
 
-By reciprocity, the entropy integrand is bounded below by $`2\omega m(\omega)`$ times the second expression, where $`m(\omega)=\min_{i\ne j}(\beta_i-\beta_j)/(n_j-n_i)>0`$. This uses the reciprocal pairwise transmission $`4\|J_i^{1/2}GJ_j^{1/2}\|_F^2`$. Since $`\|V\|^2=\|A\|`$, one obtains
+By reciprocity, the entropy integrand is bounded below by $`2\omega m(\omega)`$ times the second expression, where $`m(\omega)=\min_{i\ne j}(\beta_i-\beta_j)/(n_j-n_i)\gt 0`$. This uses the reciprocal pairwise transmission $`4\|J_i^{1/2}GJ_j^{1/2}\|_F^2`$. Since $`\|V\|^2=\|A\|`$, one obtains
 
 ```math
 s(\omega)\ge

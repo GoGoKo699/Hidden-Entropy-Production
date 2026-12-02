@@ -25,13 +25,13 @@ The project sets $`\hbar=k_{\mathrm B}=1`$ and uses positive frequencies. Force 
 | A lead's damping matrix | $`\Gamma_\alpha=i(\Sigma_\alpha^r-\Sigma_\alpha^a)`$ | $`2J_i`$ in the positive-frequency convention |
 | Retarded propagation | $`G^r`$ in the Caroli trace | $`G`$, paired with $`G^\dagger`$ |
 | Additive bath data | Retarded and lesser self-energies | $`A=\sum_iJ_i`$ and $`B=\sum_i n_iJ_i`$ |
-| Temperature-resolved transmission | $`\operatorname{Tr}(G^r\Gamma_LG^a\Gamma_R)`$ | $`\tau_{ij}=4\operatorname{Tr}(J_i GJ_jG^\dagger)`$ |
+| Temperature-resolved transmission | $`\mathrm{Tr}(G^r\Gamma_LG^a\Gamma_R)`$ | $`\tau_{ij}=4\mathrm{Tr}(J_i GJ_jG^\dagger)`$ |
 
-The two quantum noise orderings carry factors proportional to $`n_i+1`$ and $`n_i`$. Their symmetric combination supplies $`(2n_i+1)J_i`$. With independent baths the contributions add, giving the device's symmetrized position spectrum $`S=G(A+2B)G^\dagger`$. The calibrated response yields $`A=-\operatorname{Im}(G^{-1})`$ and the deconvolved noise gives $`B=(G^{-1}S(G^{-1})^\dagger-A)/2`$. Real reciprocal spectra and the project's fixed mass, stiffness and counterterm convention make the two kernels comparable across reservoir realizations.
+The two quantum noise orderings carry factors proportional to $`n_i+1`$ and $`n_i`$. Their symmetric combination supplies $`(2n_i+1)J_i`$. With independent baths the contributions add, giving the device's symmetrized position spectrum $`S=G(A+2B)G^\dagger`$. The calibrated response yields $`A=-\mathrm{Im}(G^{-1})`$ and the deconvolved noise gives $`B=(G^{-1}S(G^{-1})^\dagger-A)/2`$. Real reciprocal spectra and the project's fixed mass, stiffness and counterterm convention make the two kernels comparable across reservoir realizations.
 
 ## A one-mode example
 
-At one frequency, choose a single coordinate with total damping $`A=a>0`$ and three allowed occupations $`n_1<n_2<n_3`$. One realization couples only reservoir 2 with $`J_2=a`$, so $`B=an_2`$ and the rate at that frequency is zero. A second realization sets
+At one frequency, choose a single coordinate with total damping $`A=a\gt 0`$ and three allowed occupations $`n_1\lt n_2\lt n_3`$. One realization couples only reservoir 2 with $`J_2=a`$, so $`B=an_2`$ and the rate at that frequency is zero. A second realization sets
 
 ```math
 J_1=a\frac{n_3-n_2}{n_3-n_1},
@@ -39,7 +39,7 @@ J_1=a\frac{n_3-n_2}{n_3-n_1},
 J_3=a\frac{n_2-n_1}{n_3-n_1}.
 ```
 
-Both positive fractions add to one and their occupation-weighted sum is $`n_2`$. The second realization therefore has the same $`A`$, $`B`$ and device spectrum. Its transmission $`\tau_{13}=4J_1J_3|G|^2`$ is positive. Reservoir 3 is hotter and supplies energy at rate density $`\omega\tau_{13}(n_3-n_1)`$. Reservoir 1 absorbs that energy and has the larger inverse temperature. Their total entropy rate density is $`\omega\tau_{13}(\beta_1-\beta_3)(n_3-n_1)>0`$. Apply the same weights at each positive frequency to preserve the full Gaussian kernels. This example leaves the individual rates ambiguous even under ideal system-side measurements. [Model and bounds](../science/model-and-bounds.md)
+Both positive fractions add to one and their occupation-weighted sum is $`n_2`$. The second realization therefore has the same $`A`$, $`B`$ and device spectrum. Its transmission $`\tau_{13}=4J_1J_3|G|^2`$ is positive. Reservoir 3 is hotter and supplies energy at rate density $`\omega\tau_{13}(n_3-n_1)`$. Reservoir 1 absorbs that energy and has the larger inverse temperature. Their total entropy rate density is $`\omega\tau_{13}(\beta_1-\beta_3)(n_3-n_1)\gt 0`$. Apply the same weights at each positive frequency to preserve the full Gaussian kernels. This example leaves the individual rates ambiguous even under ideal system-side measurements. [Model and bounds](../science/model-and-bounds.md)
 
 ## Reverse the forward calculation
 

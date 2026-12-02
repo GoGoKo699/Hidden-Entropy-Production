@@ -1,0 +1,19 @@
+# Hidden Entropy Production
+
+> Infer the compatible range of physical reservoir entropy production from device-only response and noise in a reciprocal harmonic network.
+
+## Start here
+
+- [Project results](README.md)
+- [Model, bounds, and proofs](science/model-and-bounds.md)
+- [Noncommuting two-mode example](science/two-mode-example.md)
+- [Finite-resolution certification](science/finite-resolution.md)
+
+## Routes
+
+- Explain which experiments distinguish bath decompositions. Read the Gaussian-process and spectrum reconstruction parts of the model, then the one-mode equilibrium comparison. Keep physical bath heat distinct from thermodynamic functions defined only using the device.
+- Derive the exact inference result. Start with the bath heat law and the matrix moment constraints. Identify the minimum over positive spectra, the chord construction for the maximum, and the complete zero criterion on the transmitting subspace.
+- Diagnose the two-mode example. Compare the commuting optimizer with the feasible noncommuting spectra under the same measured response and noise. Follow the stable continuum realization and run its verifier.
+- Interpret finite data. Read the deterministic calibration model and the cellwise enclosures. Keep pointwise sharpness with exact spectra distinct from the conservative finite-grid enclosure.
+- Study the prerequisites. Use the [learning route](learning/README.md), [source bridge](learning/WANG_TRANSPORT_BRIDGE.md), and [30 milestones](learning/MILESTONES.md).
+- Reproduce the checks. Follow the [verification guide](verification/README.md) and use [related work](references/RELATED_WORK.md) for provenance.
